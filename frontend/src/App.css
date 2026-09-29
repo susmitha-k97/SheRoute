@@ -1,0 +1,131 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  min-height: 100vh;
+}
+
+.panel {
+  padding: 1rem 1.1rem 2rem;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  overflow: auto;
+}
+
+.map-wrap {
+  min-height: 100vh;
+}
+
+.leaflet-container {
+  height: 100vh;
+  width: 100%;
+}
+
+.lede {
+  color: #444;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.disclaimer {
+  background: #fff4d6;
+  border: 1px solid #e6c35c;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.85rem;
+  margin: 0.8rem 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 0.35rem 0.45rem;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.actions button {
+  background: #5b2a86;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+
+.actions button.secondary {
+  background: #355c7d;
+}
+
+.route-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.route-card.active {
+  border-color: #5b2a86;
+  box-shadow: 0 0 0 1px #5b2a86;
+}
+
+.muted {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.error {
+  color: #8b1e1e;
+  font-size: 0.9rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+}
+
+.tabs button {
+  border: 1px solid #ccc;
+  background: #fafafa;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.tabs button.active {
+  background: #5b2a86;
+  color: #fff;
+  border-color: #5b2a86;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .map-wrap,
+  .leaflet-container {
+    height: 50vh;
+    min-height: 320px;
+  }
+}

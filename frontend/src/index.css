@@ -1,0 +1,26 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #1b1b1b;
+  background: #f4f1ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.4rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
