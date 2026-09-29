@@ -207,3 +207,128 @@ class TestLoadOsmRoadsFromCache:
         cache.write_text(json.dumps({"version": 0.6}), encoding="utf-8")
         with pytest.raises(ExtractError, match="missing 'elements'"):
             load_osm_roads_from_cache(cache)
+
+
+# ---------------------------------------------------------------------------
+# Facility extractor tests
+# ---------------------------------------------------------------------------
+
+from etl.extract.osm import (
+    _nodes_to_facility_rows,
+    extract_osm_facilities,
+    load_osm_facilities_from_cache,
+)
+
+
+def _fac_node(node_id: int, amenity: str, lat: float = 15.83, lon: float = 78.03,
+              name: str | None = None) -> dict:
+    tags: dict = {"amenity": amenity}
+    if name:
+        tags["name"] = name
+    return {"type": "node", "id": node_id, "lat": lat, "lon": lon, "tags": tags}
+
+
+FACILITY_PAYLOAD = {
+    "version": 0.6,
+    "elements": [
+        _fac_node(2001, "hospital", name="Kurnool General Hospital"),
+        _fac_node(2002, "police", name="Kurnool Police Station"),
+        _fac_node(2003, "pharmacy"),
+        _fac_node(2004, "fire_station", name="Fire Station"),
+        _fac_node(2005, "clinic", name="City Clinic"),
+        # Should be ignored — not in FACILITY_TYPE_MAP
+        _fac_node(2006, "restaurant", name="Biryani Palace"),
+    ],
+}
+
+
+class TestNodesToFacilityRows:
+    def test_returns_only_mapped_amenities(self):
+        rows = _nodes_to_facility_rows(FACILITY_PAYLOAD["elements"])
+        assert len(rows) == 5  # restaurant excluded
+
+    def test_facility_id_prefixed_osm(self):
+        rows = _nodes_to_facility_rows(FACILITY_PAYLOAD["elements"])
+        assert all(r["facility_id"].startswith("osm-") for r in rows)
+
+    def test_source_is_openstreetmap(self):
+        rows = _nodes_to_facility_rows(FACILITY_PAYLOAD["elements"])
+        assert all(r["source"] == "openstreetmap" for r in rows)
+
+    def test_hospital_type_mapped(self):
+        rows = _nodes_to_facility_rows(FACILITY_PAYLOAD["elements"])
+        hospitals = [r for r in rows if r["facility_type"] == "hospital"]
+        # hospital + clinic both map to "hospital"
+        assert len(hospitals) == 2
+
+    def test_police_type_mapped(self):
+        rows = _nodes_to_facility_rows(FACILITY_PAYLOAD["elements"])
+        police = [r for r in rows if r["facility_type"] == "police"]
+        assert len(police) == 1
+        assert police[0]["name"] == "Kurnool Police Station"
+
+    def test_coordinates_preserved(self):
+        rows = _nodes_to_facility_rows(FACILITY_PAYLOAD["elements"])
+        hospital = next(r for r in rows if r["name"] == "Kurnool General Hospital")
+        assert hospital["latitude"] == pytest.approx(15.83)
+        assert hospital["longitude"] == pytest.approx(78.03)
+
+    def test_geometry_is_point(self):
+        from shapely.geometry import Point
+        rows = _nodes_to_facility_rows(FACILITY_PAYLOAD["elements"])
+        for row in rows:
+            assert isinstance(row["geometry"], Point)
+
+    def test_fallback_name_when_missing(self):
+        """If no name tag exists, a fallback name must still be set."""
+        rows = _nodes_to_facility_rows(FACILITY_PAYLOAD["elements"])
+        pharmacy = next(r for r in rows if r["facility_type"] == "pharmacy")
+        assert pharmacy["name"]  # not empty/None
+
+    def test_node_without_lat_lon_skipped(self):
+        elements = [{"type": "node", "id": 9999, "tags": {"amenity": "police"}}]
+        rows = _nodes_to_facility_rows(elements)
+        assert rows == []
+
+    def test_empty_elements_returns_empty(self):
+        assert _nodes_to_facility_rows([]) == []
+
+
+class TestExtractOsmFacilities:
+    def _mock_urlopen(self, payload: dict):
+        raw = json.dumps(payload).encode("utf-8")
+        mock_resp = MagicMock()
+        mock_resp.__enter__ = MagicMock(return_value=mock_resp)
+        mock_resp.__exit__ = MagicMock(return_value=False)
+        mock_resp.read.return_value = raw
+        return mock_resp
+
+    def test_returns_facility_rows(self, tmp_path):
+        mock_resp = self._mock_urlopen(FACILITY_PAYLOAD)
+        with patch("urllib.request.urlopen", return_value=mock_resp):
+            rows = extract_osm_facilities(output_path=tmp_path / "fac.json")
+        assert len(rows) == 5
+
+    def test_saves_raw_response(self, tmp_path):
+        out = tmp_path / "fac.json"
+        mock_resp = self._mock_urlopen(FACILITY_PAYLOAD)
+        with patch("urllib.request.urlopen", return_value=mock_resp):
+            extract_osm_facilities(output_path=out)
+        assert out.exists()
+
+    def test_network_error_raises(self, tmp_path):
+        with patch("urllib.request.urlopen", side_effect=OSError("timeout")):
+            with pytest.raises(ExtractError, match="Overpass API request failed"):
+                extract_osm_facilities(output_path=tmp_path / "fac.json")
+
+
+class TestLoadOsmFacilitiesFromCache:
+    def test_loads_from_file(self, tmp_path):
+        cache = tmp_path / "cached.json"
+        cache.write_text(json.dumps(FACILITY_PAYLOAD), encoding="utf-8")
+        rows = load_osm_facilities_from_cache(cache)
+        assert len(rows) == 5
+
+    def test_missing_file_raises(self, tmp_path):
+        with pytest.raises(ExtractError, match="not found"):
+            load_osm_facilities_from_cache(tmp_path / "nope.json")

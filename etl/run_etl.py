@@ -48,7 +48,12 @@ if str(ROOT) not in sys.path:
 
 from etl.common.errors import ETLError, ExtractError, ValidationError
 from etl.extract import extract_csv, extract_geojson, extract_vector
-from etl.extract.osm import extract_osm_roads
+from etl.extract.osm import (
+    extract_osm_facilities,
+    extract_osm_roads,
+    load_osm_facilities_from_cache,
+    load_osm_roads_from_cache,
+)
 from etl.load.postgis import (
     load_accidents,
     load_facilities,
@@ -77,6 +82,11 @@ logger = get_logger(__name__)
 
 def _step_extract_roads(args: argparse.Namespace) -> list[dict]:
     if args.osm_roads:
+        root = Path(__file__).resolve().parent.parent
+        cache = root / "data" / "raw" / "roads" / "kurnool_roads_raw.json"
+        if cache.exists():
+            logger.info("Using cached Overpass roads file: %s", cache)
+            return load_osm_roads_from_cache(cache)
         logger.info("Downloading road network from Overpass API …")
         return extract_osm_roads()
     if args.roads:
@@ -98,6 +108,14 @@ def _step_extract_accidents(args: argparse.Namespace) -> list[dict]:
 
 
 def _step_extract_facilities(args: argparse.Namespace) -> list[dict]:
+    if args.osm_facilities:
+        root = Path(__file__).resolve().parent.parent
+        cache = root / "data" / "raw" / "facilities" / "kurnool_facilities_raw.json"
+        if cache.exists():
+            logger.info("Using cached Overpass facilities file: %s", cache)
+            return load_osm_facilities_from_cache(cache)
+        logger.info("Downloading facilities from Overpass API …")
+        return extract_osm_facilities()
     if args.facilities:
         logger.info("Extracting facilities from %s …", args.facilities)
         return extract_vector(args.facilities)
@@ -253,6 +271,14 @@ def _build_parser() -> argparse.ArgumentParser:
         ),
     )
     src.add_argument(
+        "--osm-facilities",
+        action="store_true",
+        help=(
+            "Download hospitals, police stations, pharmacies and fire stations "
+            "for the Kurnool bbox from Overpass API."
+        ),
+    )
+    src.add_argument(
         "--accidents",
         metavar="PATH",
         help="Path to an accidents file (.geojson, .csv). Optional.",
@@ -312,7 +338,7 @@ def run(args: argparse.Namespace) -> int:
         return 1
 
     # Require at least one data source
-    has_source = any([args.roads, args.osm_roads, args.accidents, args.facilities, args.reports])
+    has_source = any([args.roads, args.osm_roads, args.accidents, args.facilities, args.osm_facilities, args.reports])
     if not has_source:
         logger.error(
             "No data source specified. "

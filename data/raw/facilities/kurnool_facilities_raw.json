@@ -1,0 +1,2297 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-09-29T10:23:45Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2712517224,
+  "lat": 15.8263072,
+  "lon": 78.0219723,
+  "tags": {
+    "amenity": "police",
+    "check_date": "2024-06-21",
+    "name": "APSP- 2 Betallion"
+  }
+},
+{
+  "type": "node",
+  "id": 5836020885,
+  "lat": 15.8018552,
+  "lon": 78.0480976,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "Apollo Pharmacy",
+    "operator": "Apollo"
+  }
+},
+{
+  "type": "node",
+  "id": 5839826085,
+  "lat": 15.8148033,
+  "lon": 78.0370381,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Sree Veerabhadra Medical & General Store"
+  }
+},
+{
+  "type": "node",
+  "id": 5858505918,
+  "lat": 15.8141631,
+  "lon": 78.0392693,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "drive_through": "no",
+    "healthcare": "pharmacy",
+    "name": "R. K. Diagnostic Center"
+  }
+},
+{
+  "type": "node",
+  "id": 5926515885,
+  "lat": 15.8295952,
+  "lon": 78.0409406,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Apollo"
+  }
+},
+{
+  "type": "node",
+  "id": 5926533532,
+  "lat": 15.8291901,
+  "lon": 78.0394776,
+  "tags": {
+    "amenity": "clinic",
+    "description": "homeopathy",
+    "name": "Homeocare International"
+  }
+},
+{
+  "type": "node",
+  "id": 5931251828,
+  "lat": 15.8350058,
+  "lon": 78.0417447,
+  "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "name": "Apollo Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 5940626132,
+  "lat": 15.8195629,
+  "lon": 78.0404681,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Apollo",
+    "name:ur": "اپالو"
+  }
+},
+{
+  "type": "node",
+  "id": 6036029772,
+  "lat": 15.8355229,
+  "lon": 78.0412805,
+  "tags": {
+    "amenity": "clinic",
+    "name": "Dr. Kiran Orthopaedics"
+  }
+},
+{
+  "type": "node",
+  "id": 6174810470,
+  "lat": 15.8128491,
+  "lon": 78.0377085,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Star Mediclinic"
+  }
+},
+{
+  "type": "node",
+  "id": 6176561267,
+  "lat": 15.8142364,
+  "lon": 78.0387979,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Sri Veerabhadra Chemicals"
+  }
+},
+{
+  "type": "node",
+  "id": 6310852475,
+  "lat": 15.8095674,
+  "lon": 78.0411079,
+  "tags": {
+    "amenity": "clinic",
+    "name": "Srian Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 6758579334,
+  "lat": 15.8225170,
+  "lon": 78.0286749,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "H.No: 43-238-A2, Narasinga Raopetta, 7Th Lane",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sri Venkateswara Super Speciality Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6760944074,
+  "lat": 15.8186319,
+  "lon": 78.0405450,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Opp: Government Medical College, Budhawara Pet",
+    "addr:postcode": "518003",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "contact:phone": "08518; 279601; 279602",
+    "fax": "08518; 272666",
+    "name": "Padma Chandra Super Speciality Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6760960582,
+  "lat": 15.8273259,
+  "lon": 78.0476636,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Opp: Osmania College",
+    "addr:postcode": "518001",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "K M Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6760966536,
+  "lat": 15.8360917,
+  "lon": 78.0368516,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Dharmapota Road",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Deepak Tej Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6760972110,
+  "lat": 15.8010790,
+  "lon": 78.0470500,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Madhava Nagar, Beside Shivaramalayam Nandyal Road Madhava Nagar",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "contact:phone": "8518272379",
+    "name": "Amma Hospital - Kurnool",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6760977367,
+  "lat": 15.8142384,
+  "lon": 78.0457176,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "H.No: 46/679-1-B, Budhawarpet, Near Hotel Lakshminivas",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Adithya Test Tube Baby Centre",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6760984552,
+  "lat": 15.8371368,
+  "lon": 78.0261536,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Srirangam Estate, D.No. 45/142 , A1, Near Venkateshwara Swamy Temple",
+    "addr:postcode": "518003",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "contact:phone": "8518254004",
+    "name": "Aayushman The Family Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6760990912,
+  "lat": 15.8357898,
+  "lon": 78.0422147,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "H.No: 43/48, 2nd Lane Nr Peta Nr Peta",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "contact:phone": "08518225647; 225648;",
+    "name": "Gvr Hospitals",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6761015220,
+  "lat": 15.8415125,
+  "lon": 78.0331039,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "H.No: 44-16G 45, Sunkesula Road, Near Rojamma College",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "check_date": "2024-06-21",
+    "contact:phone": "08518222622; 224133",
+    "name": "Siri Noble Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6761037709,
+  "lat": 15.8149919,
+  "lon": 78.0461495,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Near New Ayappa Swamy Temple, Johrapuram Road, Saptagiri Nagar",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "contact:phone": "8518255501",
+    "fax": "8518255507",
+    "name": "Surya Hospital - Kurnool",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6761041753,
+  "lat": 15.8275014,
+  "lon": 78.0363902,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "H.No: 40/37-J-1, OppositeIndian Bank, Bellary Road, Near Mourva Inn.",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "fax": "222679",
+    "name": "Apple Orthopaedic Hospital",
+    "opening_hours": "24/7",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6770950626,
+  "lat": 15.8352170,
+  "lon": 78.0422348,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Narasingh Rao Pet,Kothapeta,Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "contact:phone": "8518222650",
+    "name": "Sri New Balaji Super Speciality Hospital",
+    "opening_hours": "24/7",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6776261537,
+  "lat": 15.8240925,
+  "lon": 78.0408266,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Plot No: 46/89/11, Laxmi Ganesh Nagar, Near Wood Lands Hotel, Budhawar Peta",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "contact:phone": "8518255178",
+    "fax": "08518 255505",
+    "name": "Suseela Netralaya and Maternity Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6782150591,
+  "lat": 15.8148809,
+  "lon": 78.0336839,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "H.No: 50-760-A85-4, Near Government Hospital, Gayatri Estate",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "contact:phone": "8518230498",
+    "name": "Sree Aswini Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6789800417,
+  "lat": 15.8350944,
+  "lon": 78.0423877,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "H.No: 43/19, N. R. Peta",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "fax": "221095",
+    "name": "Balaji Hospital",
+    "opening_hours": "24/7",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6792027549,
+  "lat": 15.8586155,
+  "lon": 78.0024603,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "H.No: 43-97, Opp Municipal Office, 4th Lane, N.R. Peta",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Karthik Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6806880944,
+  "lat": 15.8382851,
+  "lon": 78.0410734,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Near Municipal Office Bus Stop, Nr Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "MSR Multispeciality Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806720,
+  "lat": 15.8809042,
+  "lon": 78.1294910,
+  "tags": {
+    "addr:district": "Jogulamba Gadwal",
+    "addr:full": "Haritha hotel,Alampur",
+    "addr:postcode": "509125",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Govt Hospital,Alampur",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312559,
+  "lat": 15.8224400,
+  "lon": 78.0410710,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Budhawara Peta, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Sri Ridhi Endocrine & Diabetes Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312560,
+  "lat": 15.8383659,
+  "lon": 78.0402715,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Prakash Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Rajeswari Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312561,
+  "lat": 15.8267880,
+  "lon": 78.0275380,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "check_date": "2024-06-21",
+    "name": "Namratha Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312562,
+  "lat": 15.8345531,
+  "lon": 78.0316998,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Ashok Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr.C.A.Nagesh",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312563,
+  "lat": 15.8372570,
+  "lon": 78.0360980,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Dharma Pet, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "check_date": "2024-06-21",
+    "name": "SGR Hospitals",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312566,
+  "lat": 15.8362800,
+  "lon": 78.0415580,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Narsinga Rao Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Rithika Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312567,
+  "lat": 15.8356016,
+  "lon": 78.0525392,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "N R Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "D.T.R Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312568,
+  "lat": 15.8388960,
+  "lon": 78.0418240,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "N R Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Suraksitha Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312569,
+  "lat": 15.8366834,
+  "lon": 78.0364743,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Dharma Pet, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "check_date": "2024-06-21",
+    "name": "Seetharama Ayurvedic Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312570,
+  "lat": 15.8248434,
+  "lon": 78.0531594,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Sanjana Maternity Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312571,
+  "lat": 15.8283300,
+  "lon": 78.0369890,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Kasthuriranga Children's Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312572,
+  "lat": 15.8197441,
+  "lon": 78.0417817,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Budhwar Pet, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sri Chakra Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312573,
+  "lat": 15.8378433,
+  "lon": 78.0494159,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kothapeta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Bala Sai Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312574,
+  "lat": 15.8382460,
+  "lon": 78.0325716,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Ashok Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "check_date": "2024-06-21",
+    "name": "Dr. Y. Krishna",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312575,
+  "lat": 15.8254046,
+  "lon": 78.0491418,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. Syed M.S.Quraishi",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312576,
+  "lat": 15.8345329,
+  "lon": 78.0415189,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Prakash Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sai Srinivasa Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312577,
+  "lat": 15.8376928,
+  "lon": 78.0324386,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Ashok Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "check_date": "2024-06-21",
+    "name": "Sri Vamsi Krishna Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312578,
+  "lat": 15.8385240,
+  "lon": 78.0397560,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Prakash Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Sri Surya Kiran Super Speciality Spine Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312579,
+  "lat": 15.8248591,
+  "lon": 78.0530301,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. J. Saritha",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312580,
+  "lat": 15.8403420,
+  "lon": 78.0370140,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Postal Colony, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Star Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312581,
+  "lat": 15.8350361,
+  "lon": 78.0502615,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sushrutha Ayurvedic Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312582,
+  "lat": 15.8358720,
+  "lon": 78.0377180,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Kiran Maternity, Infertility & Orthopaedic Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312583,
+  "lat": 15.8362238,
+  "lon": 78.0421426,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kotha Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Sri Venkateswara Poly Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312584,
+  "lat": 15.8354795,
+  "lon": 78.0418935,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "N.R. Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sri Sathyasai ENT Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312585,
+  "lat": 15.8305573,
+  "lon": 78.0525128,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Ghadiyaram Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312586,
+  "lat": 15.8420550,
+  "lon": 78.0369610,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Prakash Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "check_date": "2024-06-21",
+    "name": "Mukhyamantri Aarogya Kendram",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312587,
+  "lat": 15.8347753,
+  "lon": 78.0448515,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kotha Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Police Welfare Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312588,
+  "lat": 15.8382290,
+  "lon": 78.0394359,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Prakash Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Dermatology Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312589,
+  "lat": 15.8211885,
+  "lon": 78.0417526,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Alluri Sitarama Raju Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Spandana Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312590,
+  "lat": 15.8356710,
+  "lon": 78.0412170,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kotha Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Health Care Noble Multi-Speciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312591,
+  "lat": 15.8253072,
+  "lon": 78.0505276,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sayed Qurashi Multispeciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312592,
+  "lat": 15.8375615,
+  "lon": 78.0295339,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Ashok Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "check_date": "2024-06-21",
+    "name": "Umadevi Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312593,
+  "lat": 15.8345530,
+  "lon": 78.0425780,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Police Quarters, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Gosha Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312594,
+  "lat": 15.8354732,
+  "lon": 78.0426587,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "N R Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Saraswathi Nursing Home",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312595,
+  "lat": 15.8252108,
+  "lon": 78.0491655,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. G.S. Snigdha",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312596,
+  "lat": 15.8362747,
+  "lon": 78.0423896,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kotha Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Asha Kiran Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312597,
+  "lat": 15.8234588,
+  "lon": 78.0413819,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Budhawara Peta, Alluri Sitarama Raju Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "OMNI Hospitals",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312598,
+  "lat": 15.8396209,
+  "lon": 78.0384917,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Postal Colony, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "check_date": "2024-06-21",
+    "name": "Hima Bindu Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312599,
+  "lat": 15.8250295,
+  "lon": 78.0512142,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Padma Venkateshwara Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312600,
+  "lat": 15.8340657,
+  "lon": 78.0419052,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Police Quarters, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. G.Chalapathy",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312601,
+  "lat": 15.8379250,
+  "lon": 78.0258100,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "SVR Colony, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. Maaznasirjah",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312602,
+  "lat": 15.8405685,
+  "lon": 78.0372154,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Postal Colony, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Radhakrishnan Hospitals",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312603,
+  "lat": 15.8212790,
+  "lon": 78.0405290,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Budhawara Peta, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Sri Vijaya Heart & Multi Speciality Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312604,
+  "lat": 15.8348893,
+  "lon": 78.0412609,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Prakash Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Vaishnavi Super Speciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312605,
+  "lat": 15.8413406,
+  "lon": 78.0375323,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Prakash Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Lakshmi Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312606,
+  "lat": 15.8364927,
+  "lon": 78.0417983,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Krishna Gastro And Laparo Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312607,
+  "lat": 15.8352724,
+  "lon": 78.0419250,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "N R Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Renuka Multi Speciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312608,
+  "lat": 15.8349186,
+  "lon": 78.0412436,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "N R Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr Chandra Sekhar Reddy",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312609,
+  "lat": 15.8377121,
+  "lon": 78.0294905,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Kabeer Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312610,
+  "lat": 15.8186290,
+  "lon": 78.0397940,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Budhawara Peta, Alluri Sitarama Raju Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Government General Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312612,
+  "lat": 15.8362682,
+  "lon": 78.0422086,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kotha Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Sri Sai Vijaya Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312613,
+  "lat": 15.8401310,
+  "lon": 78.0422190,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Sankal Bagh, Kothapeta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Vardhan Ayurveda Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312614,
+  "lat": 15.8377342,
+  "lon": 78.0405585,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "N.R.Pet, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Sahithi Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312615,
+  "lat": 15.8389746,
+  "lon": 78.0413840,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Sankal Bagh, Kothapeta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sai Hrudayalaya",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312616,
+  "lat": 15.8254445,
+  "lon": 78.0517332,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Naga Suresh Eye Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312617,
+  "lat": 15.8398940,
+  "lon": 78.0378406,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "V.R Multi Speciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312618,
+  "lat": 15.8356085,
+  "lon": 78.0320649,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Ashok Nagar, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. P.Sudhakar",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312621,
+  "lat": 15.8382812,
+  "lon": 78.0408636,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "N R Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Karthikeya Poly Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312622,
+  "lat": 15.8280685,
+  "lon": 78.0526811,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Sagmandi, Chatri Bagh, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Vara Prasad Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312623,
+  "lat": 15.8365090,
+  "lon": 78.0416790,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "N R Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Aditya Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312624,
+  "lat": 15.8249137,
+  "lon": 78.0516982,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Medar Street, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Dr.Gaffar's Dental Super Speciality Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312625,
+  "lat": 15.8369428,
+  "lon": 78.0419939,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kotha Peta, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Manasa Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312626,
+  "lat": 15.8255135,
+  "lon": 78.0515920,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Moksha Maternity Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813312627,
+  "lat": 15.8425835,
+  "lon": 78.0321947,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Karthik Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417176,
+  "lat": 15.8104410,
+  "lon": 78.0404810,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Tagore Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Dhanwantari Ayurveda Nilayam",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417178,
+  "lat": 15.8064274,
+  "lon": 78.0348551,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Abbas Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. T. Dhanaraju",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417179,
+  "lat": 15.8132174,
+  "lon": 78.0608595,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Joharapuram, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. Ramurthy",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417180,
+  "lat": 15.8150131,
+  "lon": 78.0618369,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Joharapuram, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Goribee Ayurvedic Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417181,
+  "lat": 15.8122299,
+  "lon": 78.0396820,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Vasavi Apex Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417182,
+  "lat": 15.8136410,
+  "lon": 78.0394410,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Anil ENT Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417183,
+  "lat": 15.8014846,
+  "lon": 78.0485666,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sai Megha Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417184,
+  "lat": 15.8128450,
+  "lon": 78.0394250,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. I.Chandrasekhar",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417186,
+  "lat": 15.8139981,
+  "lon": 78.0446568,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Sapthagiri Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sri Sai Satya Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417187,
+  "lat": 15.8153301,
+  "lon": 78.0594832,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Alluri Sitarama Raju Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Ramurthy Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417190,
+  "lat": 15.7957260,
+  "lon": 78.0635470,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Maruthi Nagar, Sree Rama Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Omega Cancer Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417194,
+  "lat": 15.8136450,
+  "lon": 78.0378940,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Ashwini Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417195,
+  "lat": 15.8136507,
+  "lon": 78.0375737,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Viswa Bharathi Super Speciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417197,
+  "lat": 15.8098195,
+  "lon": 78.0415465,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Sri Rama Nagar, Maddur Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Maya's Maternity & Infertility Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417201,
+  "lat": 15.7960120,
+  "lon": 78.0635330,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Maruti Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Sri Samskrti Ayurveda Multi Speciality Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417206,
+  "lat": 15.8147140,
+  "lon": 78.0448270,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Joharapuram, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Wings Women Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417207,
+  "lat": 15.8092659,
+  "lon": 78.0390935,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Dr. Brahma Reddy Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417208,
+  "lat": 15.8093751,
+  "lon": 78.0399053,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Tagore Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Bhageerathi Maternity Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417211,
+  "lat": 15.8082052,
+  "lon": 78.0336831,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. C.Mallikarjun",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417213,
+  "lat": 15.8096689,
+  "lon": 78.0416397,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Maddur Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "addr:street": "rythu bazaar road",
+    "amenity": "hospital",
+    "name": "Rainbow ployclinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417215,
+  "lat": 15.8135690,
+  "lon": 78.0374580,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. D. Kabir",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417216,
+  "lat": 15.8123888,
+  "lon": 78.0386359,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Prabha Neuro Super Speciality Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417219,
+  "lat": 15.8057170,
+  "lon": 78.0360520,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Abbas Nagar, Kallur, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sree Sai Netralaya",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417220,
+  "lat": 15.8126870,
+  "lon": 78.0385279,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. K.Narsaram",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417221,
+  "lat": 15.8071750,
+  "lon": 78.0332590,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Krishna Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Shantiniketan Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417222,
+  "lat": 15.8097780,
+  "lon": 78.0417950,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Maddur Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr.B.Vijai Anand Babu",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417224,
+  "lat": 15.8124714,
+  "lon": 78.0375500,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "ABC Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417225,
+  "lat": 15.8136736,
+  "lon": 78.0390240,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Shri Guru Raghavendra Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417227,
+  "lat": 15.8126430,
+  "lon": 78.0401400,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Sri Durga Clinic & Labs",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417229,
+  "lat": 15.8105887,
+  "lon": 78.0375384,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Krishna Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Lakshmi Srinivasa Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417231,
+  "lat": 15.8094485,
+  "lon": 78.0399866,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Tagore Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Udhyoga Sri Network Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417234,
+  "lat": 15.8072069,
+  "lon": 78.0484777,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Ganesh Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. M. Umadevi",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417237,
+  "lat": 15.8030261,
+  "lon": 78.0494530,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Abdul Kalam Homeo Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417238,
+  "lat": 15.8053070,
+  "lon": 78.0501374,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Sree Rama Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Vaibhavi Poly Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417240,
+  "lat": 15.8124300,
+  "lon": 78.0379460,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "RSR ENT Super Speciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417242,
+  "lat": 15.7876380,
+  "lon": 78.0620660,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Manasa Eye Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417243,
+  "lat": 15.8128821,
+  "lon": 78.0376678,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "G.N.R. Hosptial",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417244,
+  "lat": 15.8023116,
+  "lon": 78.0476726,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Nandikotkur Road, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Dr. Kullayappa Asthma Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417248,
+  "lat": 15.8147840,
+  "lon": 78.0420420,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Sapthagiri Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Agraseni Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417251,
+  "lat": 15.8125445,
+  "lon": 78.0398380,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Dr. Care Homeopathy",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417253,
+  "lat": 15.8060230,
+  "lon": 78.0381090,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Vijay Care Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417259,
+  "lat": 15.8140090,
+  "lon": 78.0621380,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Joharapuram, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Gorbi Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417260,
+  "lat": 15.8045570,
+  "lon": 78.0242000,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Aditya Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sukheebhava Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417261,
+  "lat": 15.8135415,
+  "lon": 78.0384286,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Amrutha Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417262,
+  "lat": 15.8019026,
+  "lon": 78.0481201,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "clinic",
+    "name": "Janya's Homeo Care And Cure",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417264,
+  "lat": 15.8134530,
+  "lon": 78.0394138,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Deva Nagar, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "doctors",
+    "name": "Dr. T.V Venkata Krishna",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7813417265,
+  "lat": 15.8045751,
+  "lon": 78.0300513,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Sri Venkateshwara Nagar, Kallur, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Mukyamanthri Aarogya Kendram",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7921157641,
+  "lat": 15.8009422,
+  "lon": 78.0475402,
+  "tags": {
+    "amenity": "clinic",
+    "name": "SS Heart And Skin Care Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 8778092893,
+  "lat": 15.8303941,
+  "lon": 78.0399254,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Gandhi Nagar, Kurnool",
+    "addr:postcode": "518001",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "KM Hospitals",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 8778101077,
+  "lat": 15.8195803,
+  "lon": 78.0415991,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "46/684, Bhudhawarpet, Budhawara Peta, Kurnool",
+    "addr:postcode": "518002",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sri Vijay Durga Orthopeadic Centre",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 8778127071,
+  "lat": 15.8440470,
+  "lon": 78.0257660,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Stantanpuram, Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sanjeevani Institute of Medical Sciences",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 8778803423,
+  "lat": 15.8243428,
+  "lon": 78.0148092,
+  "tags": {
+    "addr:city": "kurnool",
+    "addr:district": "Kurnool",
+    "addr:full": "Guru Raghavendra Nagar, Kurnool",
+    "addr:postcode": "518003",
+    "addr:state": "Andhra Pradesh",
+    "addr:street": "Kurnool - Ballari Road",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Ameelios hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 8778814136,
+  "lat": 15.8134345,
+  "lon": 78.0571505,
+  "tags": {
+    "addr:district": "Kurnool",
+    "addr:full": "Kurnool",
+    "addr:postcode": "518004",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "KIMS Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 9169496031,
+  "lat": 15.7619376,
+  "lon": 78.0367352,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Health Center",
+    "operator": "KIMS",
+    "operator:type": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 9169496032,
+  "lat": 15.7576835,
+  "lon": 78.0377383,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Health Center",
+    "operator": "KIMS",
+    "operator:type": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 11919150813,
+  "lat": 15.8136768,
+  "lon": 78.0391450,
+  "tags": {
+    "addr:city": "KURNOOL",
+    "addr:district": "Kurnool",
+    "addr:housenumber": "#50/760/A125 BACK SIDE SATYA NARAYANA SWAMY TEMPLE",
+    "addr:postcode": "518002",
+    "addr:street": "GAYATHRI ESATES",
+    "amenity": "hospital",
+    "description": "Lakshmi Sai Gastro Heart Skin and Maternity Clinic",
+    "healthcare": "hospital",
+    "name": "Lakshmi Sai Gastro Heart Skin and Maternity Clinic"
+  }
+},
+{
+  "type": "node",
+  "id": 11983467064,
+  "lat": 15.8116924,
+  "lon": 78.0396329,
+  "tags": {
+    "amenity": "hospital",
+    "check_date": "2024-06-15",
+    "healthcare": "hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 11983467067,
+  "lat": 15.8115266,
+  "lon": 78.0398097,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2024-06-15",
+    "healthcare": "pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 11989994089,
+  "lat": 15.8371131,
+  "lon": 78.0261642,
+  "tags": {
+    "amenity": "hospital",
+    "check_date": "2024-06-18",
+    "healthcare": "hospital",
+    "name": "Ayushman hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 11994810080,
+  "lat": 15.8355491,
+  "lon": 78.0320681,
+  "tags": {
+    "amenity": "hospital",
+    "check_date": "2024-06-20",
+    "healthcare": "hospital",
+    "name": "hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 13120547790,
+  "lat": 15.8161519,
+  "lon": 78.0246341,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Sri Chakra Hospital"
+  }
+}
+
+  ]
+}

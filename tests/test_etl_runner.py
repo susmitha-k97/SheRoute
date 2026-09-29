@@ -27,6 +27,7 @@ def _args(**kwargs) -> argparse.Namespace:
         "osm_roads": False,
         "accidents": None,
         "facilities": None,
+        "osm_facilities": False,
         "reports": None,
         "database_url": None,
         "dry_run": True,

@@ -1,33 +1,33 @@
-"""Overpass API extractor for OSM road network data.
+"""Overpass API extractors for OSM road network and facility data.
 
-Downloads road segments for a given bounding box from the Overpass API
-and converts them to the internal GeoJSON-compatible row format expected
-by etl.transform.standardize_roads.
+Provides two public functions:
 
-No new dependencies are required — only stdlib urllib and Shapely.
+    extract_osm_roads(bbox, output_path, timeout)
+        Downloads road ways for a bounding box → internal road row dicts
+        expected by etl.transform.standardize_roads.
+
+    extract_osm_facilities(bbox, output_path, timeout)
+        Downloads amenity/emergency nodes (hospitals, police, fire stations,
+        pharmacies, clinics) → internal facility row dicts expected by
+        etl.transform.standardize_facilities.
+
+Both functions:
+- Require no additional Python packages (stdlib urllib + Shapely only).
+- Save the raw Overpass JSON response for audit and re-use.
+- Are © OpenStreetMap contributors, licensed under ODbL.
+  Acknowledge the source in docs/dataset_inventory.md.
 
 Usage
 -----
-    from etl.extract.osm import extract_osm_roads
-    rows = extract_osm_roads(bbox=sheroute.config.KURNOOL_BBOX_WGS84)
-
-The function writes the raw Overpass response to
-data/raw/roads/kurnool_roads_raw.json so the download can be inspected
-and re-used without re-fetching.
-
-Important
----------
-- This downloads real OSM data. Only call it when real data acquisition
-  is intended.
-- The output must be reviewed and validated before loading into PostGIS.
-- OSM data is © OpenStreetMap contributors, licensed under ODbL.
-  Acknowledge the source in your dataset inventory (docs/dataset_inventory.md).
+    from etl.extract.osm import extract_osm_roads, extract_osm_facilities
+    roads     = extract_osm_roads()
+    facilities = extract_osm_facilities()
 """
 
 from __future__ import annotations
 
 import json
-import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -155,6 +155,28 @@ def _ways_to_rows(
     return rows
 
 
+def _overpass_fetch(query: str, timeout: int) -> bytes:
+    """POST a query to the Overpass API and return raw response bytes.
+
+    Raises ExtractError on any network or HTTP failure.
+    """
+    form_body = urllib.parse.urlencode({"data": query}).encode("utf-8")
+    req = urllib.request.Request(
+        OVERPASS_URL,
+        data=form_body,
+        headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": "SheRoute/0.1 academic-project",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            return response.read()
+    except Exception as exc:  # noqa: BLE001
+        raise ExtractError(f"Overpass API request failed: {exc}") from exc
+
+
 def extract_osm_roads(
     bbox: dict[str, float] | None = None,
     *,
@@ -196,22 +218,9 @@ def extract_osm_roads(
     output_path = Path(output_path)
 
     query = _overpass_query(bbox)
-    encoded = query.encode("utf-8")
 
-    logger.info(
-        "Fetching OSM roads from Overpass API for bbox %s …", bbox
-    )
-    req = urllib.request.Request(
-        OVERPASS_URL,
-        data=encoded,
-        headers={"Content-Type": "application/x-www-form-urlencoded"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
-            raw_bytes = response.read()
-    except Exception as exc:  # noqa: BLE001
-        raise ExtractError(f"Overpass API request failed: {exc}") from exc
+    logger.info("Fetching OSM roads from Overpass API for bbox %s …", bbox)
+    raw_bytes = _overpass_fetch(query, timeout)
 
     try:
         payload = json.loads(raw_bytes)
@@ -256,3 +265,155 @@ def load_osm_roads_from_cache(
         raise ExtractError("Cached file missing 'elements' list")
     logger.info("Loaded Overpass cache from %s", file_path)
     return _ways_to_rows(elements)
+
+
+# ---------------------------------------------------------------------------
+# Facility extractor
+# ---------------------------------------------------------------------------
+
+# OSM amenity / emergency values that map to SheRoute facility types.
+FACILITY_TYPE_MAP: dict[str, str] = {
+    "hospital": "hospital",
+    "clinic": "hospital",
+    "doctors": "hospital",
+    "pharmacy": "pharmacy",
+    "police": "police",
+    "fire_station": "fire_station",
+}
+
+
+def _facility_query(bbox: dict[str, float]) -> str:
+    """Overpass QL query for amenity/emergency nodes in the bounding box."""
+    s = bbox["min_lat"]
+    w = bbox["min_lon"]
+    n = bbox["max_lat"]
+    e = bbox["max_lon"]
+    amenity_filter = "|".join(FACILITY_TYPE_MAP.keys())
+    return (
+        f"[out:json][timeout:60];"
+        f'node["amenity"~"^({amenity_filter})$"]({s},{w},{n},{e});'
+        f"out body;"
+    )
+
+
+def _nodes_to_facility_rows(elements: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Convert Overpass node elements to internal facility row dicts."""
+    from shapely.geometry import Point
+
+    rows: list[dict[str, Any]] = []
+    for el in elements:
+        if el["type"] != "node":
+            continue
+        lat = el.get("lat")
+        lon = el.get("lon")
+        if lat is None or lon is None:
+            continue
+        tags = el.get("tags", {})
+        amenity = tags.get("amenity", "")
+        facility_type = FACILITY_TYPE_MAP.get(amenity)
+        if not facility_type:
+            continue
+
+        name = (
+            tags.get("name")
+            or tags.get("name:en")
+            or tags.get("operator")
+            or f"{facility_type}-{el['id']}"
+        )
+
+        rows.append(
+            {
+                "facility_id": f"osm-{el['id']}",
+                "name": name,
+                "facility_type": facility_type,
+                "latitude": float(lat),
+                "longitude": float(lon),
+                "geometry": Point(float(lon), float(lat)),
+                "source": "openstreetmap",
+            }
+        )
+
+    logger.info("Parsed %s facility nodes from Overpass response", len(rows))
+    return rows
+
+
+def extract_osm_facilities(
+    bbox: dict[str, float] | None = None,
+    *,
+    output_path: str | Path | None = None,
+    timeout: int = 60,
+) -> list[dict[str, Any]]:
+    """Download safety-relevant facilities for the given bounding box.
+
+    Queries OSM for hospitals, clinics, pharmacies, police stations, and
+    fire stations. Returns rows in the format expected by
+    etl.transform.standardize_facilities.
+
+    Parameters
+    ----------
+    bbox:
+        Bounding box dict with keys min_lon, min_lat, max_lon, max_lat.
+        Defaults to KURNOOL_BBOX_WGS84.
+    output_path:
+        Where to save the raw Overpass JSON. Defaults to
+        data/raw/facilities/kurnool_facilities_raw.json.
+    timeout:
+        HTTP request timeout in seconds.
+
+    Returns
+    -------
+    list[dict]
+        Facility rows with: facility_id, name, facility_type, latitude,
+        longitude, geometry (Point), source='openstreetmap'.
+    """
+    bbox = bbox or KURNOOL_BBOX_WGS84
+
+    if output_path is None:
+        root = Path(__file__).resolve().parents[2]
+        output_path = root / "data" / "raw" / "facilities" / "kurnool_facilities_raw.json"
+    output_path = Path(output_path)
+
+    query = _facility_query(bbox)
+
+    logger.info("Fetching OSM facilities from Overpass API for bbox %s …", bbox)
+    raw_bytes = _overpass_fetch(query, timeout)
+
+    try:
+        payload = json.loads(raw_bytes)
+    except json.JSONDecodeError as exc:
+        raise ExtractError(f"Overpass response is not valid JSON: {exc}") from exc
+
+    elements = payload.get("elements")
+    if not isinstance(elements, list):
+        raise ExtractError("Overpass response missing 'elements' list")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_bytes(raw_bytes)
+    logger.info(
+        "Raw Overpass response (%d bytes) saved to %s", len(raw_bytes), output_path
+    )
+
+    rows = _nodes_to_facility_rows(elements)
+    if not rows:
+        logger.warning(
+            "Overpass returned no facility nodes for bbox %s — check the query", bbox
+        )
+    return rows
+
+
+def load_osm_facilities_from_cache(
+    path: str | Path,
+) -> list[dict[str, Any]]:
+    """Parse a previously saved Overpass facilities JSON without re-downloading."""
+    file_path = Path(path)
+    if not file_path.exists():
+        raise ExtractError(f"Cached Overpass file not found: {file_path}")
+    try:
+        payload = json.loads(file_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ExtractError(f"Cached file is not valid JSON: {exc}") from exc
+    elements = payload.get("elements")
+    if not isinstance(elements, list):
+        raise ExtractError("Cached file missing 'elements' list")
+    logger.info("Loaded Overpass facilities cache from %s", file_path)
+    return _nodes_to_facility_rows(elements)
