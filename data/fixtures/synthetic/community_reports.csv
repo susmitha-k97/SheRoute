@@ -1,0 +1,2 @@
+report_id,report_type,description,latitude,longitude,source,status
+syn-c1,poor_lighting,SYNTHETIC TEST report — not a real incident,15.8301,78.0360,synthetic_test,open

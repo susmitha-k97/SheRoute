@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "name": "synthetic_test_accidents",
+  "crs": { "type": "name", "properties": { "name": "EPSG:4326" } },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "accident_id": "syn-a1",
+        "date": "2024-01-15",
+        "severity": 3,
+        "source": "synthetic_test"
+      },
+      "geometry": { "type": "Point", "coordinates": [78.0350, 15.83005] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "accident_id": "syn-a2",
+        "date": "2024-03-02",
+        "severity": 2,
+        "source": "synthetic_test"
+      },
+      "geometry": { "type": "Point", "coordinates": [78.0370, 15.82995] }
+    }
+  ]
+}

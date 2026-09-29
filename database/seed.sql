@@ -1,0 +1,3 @@
+-- Optional: load labeled synthetic fixtures via application ETL, not this file.
+-- This seed is intentionally empty so synthetic records are not mixed into
+-- production tables by default.

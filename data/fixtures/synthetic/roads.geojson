@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "name": "synthetic_test_roads",
+  "crs": { "type": "name", "properties": { "name": "EPSG:4326" } },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "road_id": "syn-r1",
+        "name": "Synthetic North Street",
+        "road_type": "primary",
+        "speed_limit": 50,
+        "source": "synthetic_test"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[78.0300, 15.8300], [78.0400, 15.8300]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road_id": "syn-r2",
+        "name": "Synthetic East Street",
+        "road_type": "secondary",
+        "speed_limit": 40,
+        "source": "synthetic_test"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[78.0400, 15.8300], [78.0400, 15.8200]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road_id": "syn-r3",
+        "name": "Synthetic West Street",
+        "road_type": "residential",
+        "speed_limit": 25,
+        "source": "synthetic_test"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[78.0300, 15.8300], [78.0300, 15.8200]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road_id": "syn-r4",
+        "name": "Synthetic South Street",
+        "road_type": "tertiary",
+        "speed_limit": 35,
+        "source": "synthetic_test"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[78.0300, 15.8200], [78.0400, 15.8200]]
+      }
+    }
+  ]
+}

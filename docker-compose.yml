@@ -1,0 +1,14 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: sheroute
+      POSTGRES_PASSWORD: sheroute
+      POSTGRES_DB: sheroute
+    ports:
+      - "5432:5432"
+    volumes:
+      - sheroute_pgdata:/var/lib/postgresql/data
+
+volumes:
+  sheroute_pgdata:
