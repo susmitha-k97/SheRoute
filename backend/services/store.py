@@ -1,4 +1,14 @@
-"""In-memory runtime store: synthetic fixtures by default, PostGIS optional later."""
+"""In-memory runtime store.
+
+Load priority:
+  1. Real OSM data from data/raw/ (if both roads and facilities cache files exist)
+  2. Synthetic test fixtures from data/fixtures/synthetic/ (fallback / demo mode)
+
+data_mode values:
+  "osm_real"       — loaded from real Overpass cache files
+  "synthetic_test" — loaded from labeled test fixtures
+  "empty"          — nothing loaded yet
+"""
 
 from __future__ import annotations
 
@@ -7,6 +17,7 @@ from typing import Any
 from uuid import uuid4
 
 from etl.extract import extract_csv, extract_geojson
+from etl.extract.osm import load_osm_facilities_from_cache, load_osm_roads_from_cache
 from etl.transform import (
     standardize_accidents,
     standardize_facilities,
@@ -23,6 +34,8 @@ logger = get_logger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 SYNTHETIC = ROOT / "data" / "fixtures" / "synthetic"
+RAW_ROADS = ROOT / "data" / "raw" / "roads" / "kurnool_roads_raw.json"
+RAW_FACILITIES = ROOT / "data" / "raw" / "facilities" / "kurnool_facilities_raw.json"
 
 
 class DataStore:
@@ -37,6 +50,7 @@ class DataStore:
         self.data_mode = "empty"
 
     def load_synthetic(self) -> None:
+        """Load labeled synthetic fixtures. Used when real data is unavailable."""
         self.roads = standardize_roads(extract_geojson(SYNTHETIC / "roads.geojson"))
         self.accidents = standardize_accidents(
             extract_geojson(SYNTHETIC / "accidents.geojson")
@@ -50,9 +64,46 @@ class DataStore:
         self._rebuild()
         self.data_mode = "synthetic_test"
         logger.warning(
-            "Loaded %s fixtures. Records are labeled %s and are not official data.",
+            "Loaded %s fixtures. Records are labeled '%s' and are not official data.",
             self.data_mode,
             SYNTHETIC_SOURCE,
+        )
+
+    def load_real(self) -> None:
+        """Load real OSM data from the Overpass cache files in data/raw/.
+
+        Falls back to synthetic if either cache file is missing.
+        """
+        if not RAW_ROADS.exists() or not RAW_FACILITIES.exists():
+            logger.warning(
+                "Real data cache files not found (%s, %s). "
+                "Falling back to synthetic fixtures.",
+                RAW_ROADS,
+                RAW_FACILITIES,
+            )
+            self.load_synthetic()
+            return
+
+        logger.info("Loading real OSM road data from %s …", RAW_ROADS)
+        self.roads = standardize_roads(load_osm_roads_from_cache(RAW_ROADS))
+
+        logger.info("Loading real OSM facility data from %s …", RAW_FACILITIES)
+        self.facilities = standardize_facilities(
+            load_osm_facilities_from_cache(RAW_FACILITIES)
+        )
+
+        # No real accident data yet — documented limitation DS-03
+        self.accidents = []
+
+        # Community reports start empty; accumulate from user submissions
+        self.reports = []
+
+        self._rebuild()
+        self.data_mode = "osm_real"
+        logger.info(
+            "Loaded real OSM data: %d roads, %d facilities.",
+            len(self.roads),
+            len(self.facilities),
         )
 
     def _rebuild(self) -> None:

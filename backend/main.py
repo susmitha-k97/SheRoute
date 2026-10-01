@@ -19,7 +19,8 @@ from sheroute.logutil import configure_logging
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     configure_logging()
-    store.load_synthetic()
+    # Try real OSM data first; falls back to synthetic if cache files are absent
+    store.load_real()
     yield
 
 
