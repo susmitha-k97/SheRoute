@@ -45,25 +45,3 @@ def loaded_store():
     data = DataStore()
     data.load_synthetic()
     return data
-
-
-@pytest.fixture
-def synthetic_roads():
-    return standardize_roads(extract_geojson(FIXTURES / "roads.geojson"))
-
-
-@pytest.fixture
-def synthetic_accidents():
-    return standardize_accidents(extract_geojson(FIXTURES / "accidents.geojson"))
-
-
-@pytest.fixture
-def synthetic_facilities():
-    return standardize_facilities(extract_geojson(FIXTURES / "facilities.geojson"))
-
-
-@pytest.fixture
-def loaded_store():
-    data = DataStore()
-    data.load_synthetic()
-    return data

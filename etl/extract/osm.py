@@ -108,11 +108,24 @@ def _ways_to_rows(
 
     Overpass returns nodes and ways interleaved. We first build a node-id →
     (lon, lat) lookup, then construct LineString geometries for each way.
+
+    Ways are split at intersection nodes so the routing graph is properly
+    connected. Without this, roads that intersect at a mid-way OSM node
+    would appear disconnected in the graph (the most common OSM topology).
     """
     node_coords: dict[int, tuple[float, float]] = {}
     for el in elements:
         if el["type"] == "node":
             node_coords[el["id"]] = (el["lon"], el["lat"])
+
+    # Count how many ways reference each node — nodes used by >1 way are
+    # intersection points and must become graph nodes (split points).
+    node_usage: dict[int, int] = {}
+    for el in elements:
+        if el["type"] != "way":
+            continue
+        for nid in el.get("nodes", []):
+            node_usage[nid] = node_usage.get(nid, 0) + 1
 
     rows: list[dict[str, Any]] = []
     for el in elements:
@@ -122,36 +135,54 @@ def _ways_to_rows(
         highway = tags.get("highway", "unclassified")
         node_ids: list[int] = el.get("nodes", [])
 
-        # Skip ways where any node is missing (incomplete Overpass response).
-        coords = []
+        # Resolve node coordinates — skip way if any node is missing.
+        all_coords: list[tuple[float, float]] = []
         missing = False
         for nid in node_ids:
             if nid not in node_coords:
                 logger.warning("OSM way %s references unknown node %s — skipping", el["id"], nid)
                 missing = True
                 break
-            coords.append(node_coords[nid])
-        if missing or len(coords) < 2:
+            all_coords.append(node_coords[nid])
+        if missing or len(all_coords) < 2:
             continue
 
-        road_id = f"osm-{el['id']}"
         name = tags.get("name") or tags.get("ref")
         oneway = tags.get("oneway") in ("yes", "1", "true")
         speed_limit = _parse_speed(tags.get("maxspeed"), highway)
 
-        rows.append(
-            {
-                "road_id": road_id,
-                "name": name,
-                "road_type": highway,
-                "speed_limit": speed_limit,
-                "geometry": LineString(coords),
-                "source": "openstreetmap",
-                "oneway": oneway,
-            }
-        )
+        # Split the way at intersection nodes (nodes shared by >1 way) and
+        # at the way endpoints (always split points).
+        # Build sub-segments: accumulate coords until a split point is hit.
+        split_indices: set[int] = {0, len(node_ids) - 1}
+        for i, nid in enumerate(node_ids):
+            if node_usage.get(nid, 0) > 1:
+                split_indices.add(i)
 
-    logger.info("Parsed %s road ways from Overpass response", len(rows))
+        sorted_splits = sorted(split_indices)
+        segment_count = 0
+        for seg_idx in range(len(sorted_splits) - 1):
+            start_i = sorted_splits[seg_idx]
+            end_i   = sorted_splits[seg_idx + 1]
+            seg_coords = all_coords[start_i : end_i + 1]
+            if len(seg_coords) < 2:
+                continue
+            road_id = f"osm-{el['id']}-{segment_count}"
+            segment_count += 1
+            rows.append(
+                {
+                    "road_id": road_id,
+                    "name": name,
+                    "road_type": highway,
+                    "speed_limit": speed_limit,
+                    "geometry": LineString(seg_coords),
+                    "source": "openstreetmap",
+                    "oneway": oneway,
+                }
+            )
+
+    logger.info("Parsed %s road segments from %s Overpass ways", len(rows),
+                sum(1 for e in elements if e.get("type") == "way"))
     return rows
 
 

@@ -54,6 +54,10 @@ def analytics_summary() -> dict:
         "data_mode": store.data_mode,
         "disclaimer": (
             "Analytics are computed from loaded processed records only. "
-            "synthetic_test mode is not official city statistics."
+            "Road network and facility data are from OpenStreetMap (ODbL). "
+            "No accident dataset has been acquired for Kurnool (DS-03); "
+            "accident and severity risk factors are therefore 0 for all segments — "
+            "risk scores reflect facility proximity only. "
+            "Scores are relative estimates and not official city safety statistics."
         ),
     }

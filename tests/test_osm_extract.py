@@ -332,3 +332,147 @@ class TestLoadOsmFacilitiesFromCache:
     def test_missing_file_raises(self, tmp_path):
         with pytest.raises(ExtractError, match="not found"):
             load_osm_facilities_from_cache(tmp_path / "nope.json")
+
+
+# ---------------------------------------------------------------------------
+# Intersection splitting tests (validates the graph connectivity fix)
+# ---------------------------------------------------------------------------
+
+class TestWaySplittingAtIntersections:
+    """Validate that _ways_to_rows splits OSM ways at shared intersection nodes.
+
+    Before the fix, ways were not split at mid-way intersection nodes, causing
+    a nearly-disconnected routing graph (4184 SCCs, largest 38 nodes).
+    After the fix: shared nodes become graph node endpoints, producing a
+    properly connected graph (85 SCCs, largest 10667 nodes = 97.6%).
+    """
+
+    def test_way_not_split_when_no_shared_nodes(self):
+        """A standalone way with no shared nodes stays as one segment."""
+        payload = _overpass_payload(
+            ways=[_way(1, [10, 11, 12], {"highway": "primary"})],
+            nodes=[
+                _node(10, 78.00, 15.80),
+                _node(11, 78.01, 15.80),
+                _node(12, 78.02, 15.80),
+            ],
+        )
+        rows = _ways_to_rows(payload["elements"])
+        assert len(rows) == 1
+        assert rows[0]["road_id"] == "osm-1-0"
+
+    def test_way_split_at_shared_midpoint_node(self):
+        """Two ways sharing a mid-way node of the first way creates 2 segments."""
+        # Way 1: nodes 10-11-12 (node 11 is also used by way 2)
+        # Way 2: nodes 11-13
+        payload = _overpass_payload(
+            ways=[
+                _way(1, [10, 11, 12], {"highway": "primary"}),
+                _way(2, [11, 13],     {"highway": "secondary"}),
+            ],
+            nodes=[
+                _node(10, 78.00, 15.80),
+                _node(11, 78.01, 15.80),  # shared — must be a split point
+                _node(12, 78.02, 15.80),
+                _node(13, 78.01, 15.81),
+            ],
+        )
+        rows = _ways_to_rows(payload["elements"])
+        # Way 1 should be split into 2 segments: [10,11] and [11,12]
+        # Way 2 stays as 1 segment: [11,13]
+        way1_segs = [r for r in rows if r["road_id"].startswith("osm-1-")]
+        way2_segs = [r for r in rows if r["road_id"].startswith("osm-2-")]
+        assert len(way1_segs) == 2, f"Expected 2 segments for way 1, got {len(way1_segs)}"
+        assert len(way2_segs) == 1, f"Expected 1 segment for way 2, got {len(way2_segs)}"
+
+    def test_split_segments_share_endpoint_coordinates(self):
+        """The split point node must be the endpoint of both resulting segments."""
+        from shapely.geometry import LineString as LS
+        payload = _overpass_payload(
+            ways=[
+                _way(1, [10, 11, 12], {"highway": "primary"}),
+                _way(2, [11, 13],     {"highway": "secondary"}),
+            ],
+            nodes=[
+                _node(10, 78.00, 15.80),
+                _node(11, 78.01, 15.80),
+                _node(12, 78.02, 15.80),
+                _node(13, 78.01, 15.81),
+            ],
+        )
+        rows = _ways_to_rows(payload["elements"])
+        way1_segs = sorted([r for r in rows if r["road_id"].startswith("osm-1-")],
+                           key=lambda r: r["road_id"])
+        seg0_end   = list(way1_segs[0]["geometry"].coords)[-1]
+        seg1_start = list(way1_segs[1]["geometry"].coords)[0]
+        assert seg0_end == pytest.approx(seg1_start), \
+            f"Segment end {seg0_end} must equal segment start {seg1_start}"
+
+    def test_segment_ids_are_unique(self):
+        """All road_ids produced by splitting must be unique."""
+        payload = _overpass_payload(
+            ways=[
+                _way(1, [10, 11, 12, 13], {"highway": "primary"}),
+                _way(2, [11, 14],         {"highway": "secondary"}),
+                _way(3, [12, 15],         {"highway": "tertiary"}),
+            ],
+            nodes=[
+                _node(10, 78.00, 15.80),
+                _node(11, 78.01, 15.80),
+                _node(12, 78.02, 15.80),
+                _node(13, 78.03, 15.80),
+                _node(14, 78.01, 15.81),
+                _node(15, 78.02, 15.81),
+            ],
+        )
+        rows = _ways_to_rows(payload["elements"])
+        ids = [r["road_id"] for r in rows]
+        assert len(ids) == len(set(ids)), f"Duplicate road_ids found: {ids}"
+
+    def test_road_attributes_preserved_after_split(self):
+        """Each sub-segment must inherit name, road_type, speed_limit from parent way."""
+        payload = _overpass_payload(
+            ways=[
+                _way(1, [10, 11, 12], {"highway": "primary", "name": "MG Road", "maxspeed": "50"}),
+                _way(2, [11, 13],     {"highway": "secondary"}),
+            ],
+            nodes=[
+                _node(10, 78.00, 15.80),
+                _node(11, 78.01, 15.80),
+                _node(12, 78.02, 15.80),
+                _node(13, 78.01, 15.81),
+            ],
+        )
+        rows = _ways_to_rows(payload["elements"])
+        way1_segs = [r for r in rows if r["road_id"].startswith("osm-1-")]
+        for seg in way1_segs:
+            assert seg["name"] == "MG Road"
+            assert seg["road_type"] == "primary"
+            assert seg["speed_limit"] == 50.0
+
+    def test_graph_connected_after_split(self):
+        """After splitting, two ways that cross at a mid-point produce a connected graph."""
+        import networkx as nx
+        from etl.transform import standardize_roads
+        from routing.graph import build_graph
+
+        payload = _overpass_payload(
+            ways=[
+                _way(1, [10, 11, 12], {"highway": "primary"}),
+                _way(2, [11, 13],     {"highway": "secondary"}),
+            ],
+            nodes=[
+                _node(10, 78.00, 15.80),
+                _node(11, 78.01, 15.80),
+                _node(12, 78.02, 15.80),
+                _node(13, 78.01, 15.81),
+            ],
+        )
+        rows = _ways_to_rows(payload["elements"])
+        roads = standardize_roads(rows)
+        graph = build_graph(roads)
+        # All 4 unique coordinate nodes should be reachable within the same WCC
+        wccs = list(nx.weakly_connected_components(graph))
+        largest_wcc = max(wccs, key=len)
+        assert len(largest_wcc) == graph.number_of_nodes(), \
+            f"Graph should be fully connected, but largest WCC has {len(largest_wcc)}/{graph.number_of_nodes()} nodes"

@@ -44,15 +44,40 @@ class TestLoadSynthetic:
 
 class TestLoadReal:
     def test_loads_real_data_when_cache_exists(self):
-        """Only runs if real cache files are present on this machine."""
+        """Only runs if real cache files are present on this machine.
+
+        Verifies the post-intersection-splitting counts and graph connectivity.
+        The Kurnool dataset produces 15,374 road segments from 5,962 OSM ways
+        after ways are split at intersection nodes.
+        """
         if not RAW_ROADS.exists() or not RAW_FACILITIES.exists():
             pytest.skip("Real OSM cache files not present")
+        import networkx as nx
         s = DataStore()
         s.load_real()
         assert s.data_mode == "osm_real"
-        assert len(s.roads) > 100          # real data has thousands
+        # After intersection splitting, 5962 OSM ways → ~15374 routable segments.
+        # Accept range to tolerate minor OSM data updates without breaking tests.
+        assert 10000 < len(s.roads) < 25000, (
+            f"Expected ~15374 road segments after splitting, got {len(s.roads)}"
+        )
         assert len(s.facilities) > 10
         assert s.graph is not None
+        # road_ids must follow the new osm-{way_id}-{seg_index} format
+        sample_ids = [r["road_id"] for r in s.roads[:5]]
+        import re
+        pattern = re.compile(r"^osm-\d+-\d+$")
+        for rid in sample_ids:
+            assert pattern.match(rid), (
+                f"road_id '{rid}' does not match expected osm-{{way_id}}-{{seg_idx}} format"
+            )
+        # Graph must be well-connected: largest SCC should cover >80% of nodes
+        sccs = list(nx.strongly_connected_components(s.graph))
+        largest_scc_pct = max(len(c) for c in sccs) / s.graph.number_of_nodes() * 100
+        assert largest_scc_pct > 80, (
+            f"Largest SCC covers only {largest_scc_pct:.1f}% of graph nodes — "
+            f"graph may be poorly connected. Intersection splitting may have regressed."
+        )
 
     def test_falls_back_to_synthetic_when_roads_missing(self, tmp_path):
         """When RAW_ROADS doesn't exist, load_real must fall back to synthetic."""

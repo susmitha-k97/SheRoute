@@ -18,7 +18,9 @@ def list_road_scores(road_id: str | None = Query(default=None)) -> dict:
         "scores": scores,
         "data_mode": store.data_mode,
         "disclaimer": (
-            "Safety scores are relative estimates from available features. "
-            "They do not mean a road is free of risk."
+            "Safety scores are relative estimates derived from available data only. "
+            "No verified accident dataset is currently loaded (DS-03); "
+            "scores reflect facility proximity and community reports only. "
+            "A score does not mean a road is free of risk."
         ),
     }

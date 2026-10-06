@@ -19,12 +19,13 @@ Update this file whenever a new dataset is acquired or replaced.
 | Raw file size | 3,382 KB |
 | Format | Overpass JSON (converted to internal road rows by ETL) |
 | Geographic coverage | Kurnool Urban Area, Andhra Pradesh, India |
-| Records | 5,962 road ways; 25,755 OSM nodes |
-| Road type breakdown | residential 4885 · tertiary 273 · unclassified 225 · service 190 · trunk 141 · primary 85 · secondary 71 · trunk_link 46 · living_street 21 · primary_link 14 · tertiary_link 6 · secondary_link 5 |
+| Records | 5,962 OSM road ways → **15,374 road segments** after intersection splitting; 25,755 OSM nodes |
+| Road type breakdown | residential 4885 · tertiary 273 · unclassified 225 · service 190 · trunk 141 · primary 85 · secondary 71 · trunk_link 46 · living_street 21 · primary_link 14 · tertiary_link 6 · secondary_link 5 (counts refer to OSM ways; each way may produce multiple segments) |
+| road_id format | `osm-{way_id}-{segment_index}` (e.g. `osm-22838751-0`) |
 | License | Open Database License (ODbL) 1.0 |
 | Attribution required | © OpenStreetMap contributors |
 | Internal source label | `openstreetmap` |
-| Known limitations | Speed limits sparse; `maxspeed` tag absent for most roads — speed falls back to `DEFAULT_SPEED_KMH_BY_TYPE` in `sheroute/config.py`. OSM coverage may be incomplete for minor residential lanes. |
+| Known limitations | Speed limits sparse; `maxspeed` tag absent for most roads — speed falls back to `DEFAULT_SPEED_KMH_BY_TYPE` in `sheroute/config.py`. OSM coverage may be incomplete for minor residential lanes. Backend startup takes ~75 seconds when loading real data due to spatial matching (15,374 roads × 155 facilities). |
 
 ---
 
