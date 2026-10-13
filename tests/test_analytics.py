@@ -18,3 +18,9 @@ def test_emergency_does_not_claim_dispatch(api_client):
     body = response.json()
     assert any(n["number"] == "112" for n in body["numbers"])
     assert "does not dispatch" in body["disclaimer"].lower()
+    # Facilities must be returned (not empty) — guards against the Query-object
+    # bug where calling list_facilities() directly filtered out all results.
+    assert isinstance(body["facilities"], list)
+    assert len(body["facilities"]) > 0, (
+        "Emergency endpoint returned 0 facilities — possible Query-object filter bug"
+    )
