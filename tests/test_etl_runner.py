@@ -90,7 +90,22 @@ class TestRunDryRun:
         assert code == 1
 
     def test_no_database_url_without_dry_run_returns_error(self):
-        code = run(_args(roads=ROADS_GJ, dry_run=False, database_url=None))
+        """When dry_run=False and no DB URL is resolvable, run must return 1.
+
+        Patches get_settings so DATABASE_URL is None regardless of any
+        local .env file — the test must be environment-independent.
+        """
+        from unittest.mock import patch
+        from sheroute.config import Settings
+        mock_settings = Settings(
+            weight_accident=0.40, weight_severity=0.25,
+            weight_infrastructure=0.20, weight_community=0.15,
+            route_alpha=0.50, route_beta=0.50,
+            database_url=None,
+        )
+        with patch("etl.run_etl.get_settings", return_value=mock_settings):
+            code = run(_args(roads=ROADS_GJ, dry_run=False, database_url=None))
+        assert code == 1
         assert code == 1
 
     def test_missing_roads_file_returns_error(self):

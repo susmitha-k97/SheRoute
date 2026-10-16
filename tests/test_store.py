@@ -107,14 +107,42 @@ class TestAddReport:
         assert rec["source"] == "user_submitted"
         assert rec["status"] == "open"
 
-    def test_graph_rebuilt_after_report(self):
+    def test_graph_remains_valid_after_report(self):
+        """Graph must still be valid after a report is added.
+
+        add_report no longer calls _rebuild() to avoid the ~75s
+        spatial-matching pipeline running on every submission.
+        The graph should be unchanged (same object, same node count).
+        """
         s = DataStore()
         s.load_synthetic()
+        graph_before = s.graph
         old_node_count = s.graph.number_of_nodes()
         s.add_report("road_hazard", None, 15.83, 78.035)
-        # Graph should still be valid after rebuild
         assert s.graph is not None
+        assert s.graph is graph_before, (
+            "add_report must not replace the graph — _rebuild() must not be called"
+        )
         assert s.graph.number_of_nodes() == old_node_count
+
+    def test_add_report_does_not_trigger_rebuild(self):
+        """add_report must store the report without calling _rebuild().
+
+        Regression test for the demonstration blocker where every report
+        submission triggered a ~75s full spatial-matching pipeline.
+        """
+        s = DataStore()
+        s.load_synthetic()
+        original_features = s.features  # same list object if no rebuild
+        original_scores = s.scores
+        s.add_report("other", "regression guard", 15.83, 78.03)
+        assert s.features is original_features, (
+            "_rebuild() was called — features list was replaced. "
+            "add_report must not trigger a rebuild."
+        )
+        assert s.scores is original_scores, (
+            "_rebuild() was called — scores list was replaced."
+        )
 
     def test_report_id_is_unique(self):
         s = DataStore()

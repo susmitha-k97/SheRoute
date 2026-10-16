@@ -53,15 +53,23 @@ def match_points_to_roads(
 
 def min_facility_distance_m(
     road: dict[str, Any],
-    facilities: list[dict[str, Any]],
+    projected_facility_geoms: list,
 ) -> float | None:
-    if not facilities:
+    """Return the minimum distance in metres from road to the nearest facility.
+
+    Parameters
+    ----------
+    road:
+        Internal road dict with a ``geometry`` key (Shapely LineString, WGS84).
+    projected_facility_geoms:
+        Facility geometries already projected to the metric CRS (UTM 44N).
+        Pre-projecting once outside the road loop reduces pyproj calls from
+        O(roads × facilities) to O(facilities).
+    """
+    if not projected_facility_geoms:
         return None
     line = to_metric(road["geometry"])
-    distances = []
-    for fac in facilities:
-        distances.append(float(line.distance(to_metric(fac["location"]))))
-    return min(distances) if distances else None
+    return min(float(line.distance(g)) for g in projected_facility_geoms)
 
 
 def build_safety_features(
@@ -80,6 +88,11 @@ def build_safety_features(
     )
     reports_by_road = match_points_to_roads(reports, roads, geometry_key="location")
 
+    # Pre-project all facility locations to the metric CRS once (O(F)).
+    # Doing this inside the per-road loop would reproject each facility
+    # 15,374 times instead of 155 times — the main startup bottleneck.
+    projected_facility_geoms = [to_metric(f["location"]) for f in facilities]
+
     features: list[dict[str, Any]] = []
     for road in roads:
         road_id = road["road_id"]
@@ -88,7 +101,7 @@ def build_safety_features(
         severity_score = (
             sum(severity_values) / len(severity_values) if severity_values else 0.0
         )
-        facility_proximity = min_facility_distance_m(road, facilities)
+        facility_proximity = min_facility_distance_m(road, projected_facility_geoms)
         lighting = lighting_by_road.get(road_id)
         features.append(
             {

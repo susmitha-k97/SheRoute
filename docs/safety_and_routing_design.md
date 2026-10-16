@@ -2,209 +2,214 @@
 
 ## 1. Purpose
 
-This document defines the initial approach used by SheRoute to
-calculate road-level safety/risk scores and generate safety-aware
-route recommendations.
+This document defines the approach used by SheRoute to calculate road-level
+safety/risk scores and generate safety-aware route recommendations.
 
-The design prioritizes explainability and practical implementation.
+The design prioritises explainability. Scores are relative estimates from
+available data and do not guarantee personal safety.
 
 ---
 
 ## 2. Safety Intelligence Approach
 
-SheRoute will initially use an explainable scoring-based approach.
+SheRoute uses an explainable weighted baseline scoring model (`baseline_v1`).
+Features are normalised using min-max scaling and combined into a weighted sum.
 
-The scoring system will combine validated safety-related features
-available for the pilot area.
+This approach was chosen because:
+- It is transparent and explainable to end users
+- It does not require labeled training data
+- Each factor's contribution can be stated directly
 
-The initial approach is intentionally designed as a baseline before
-introducing machine-learning models.
-
----
-
-## 3. Candidate Safety Features
-
-Potential features include:
-
-- Accident frequency
-- Accident severity
-- Proximity to accident-prone locations
-- Proximity to emergency facilities
-- Lighting-related indicators where reliable data is available
-- Community safety reports
-- Other validated urban safety indicators
-
-Only features supported by reliable data will be included in the
-implemented scoring model.
+Machine learning is deferred until labeled road-safety data for Kurnool exists
+and an evaluation procedure can be documented. No ML accuracy figures are claimed.
 
 ---
 
-## 4. Feature Normalization
+## 3. Implemented Safety Features
 
-Different safety features may have different numerical scales.
+The following features are computed per road segment in
+`safety_engine/features/__init__.py`:
 
-Therefore, features will be normalized before combining them.
+| Feature | Source | Current status |
+|---|---|---|
+| `accident_count` | Official accident records (DS-03) | 0 — no data acquired |
+| `severity_score` | Mean accident severity for the segment | 0 — no data acquired |
+| `facility_proximity` | Distance (metres, UTM 44N) to nearest facility | **Active** — 155 OSM facilities |
+| `lighting_indicator` | Lighting infrastructure dataset | NULL — no dataset available |
+| `community_report_count` | User-submitted reports via POST /api/reports | Active — accumulates at runtime |
 
-For example:
+Points (accident locations, facility locations, community reports) are matched to
+road segments by finding the nearest road within `snap_radius_m` (default 50 m,
+configurable in `.env`).
 
-Normalized Feature =
-    (Feature Value - Minimum Value) /
-    (Maximum Value - Minimum Value)
-
-The exact normalization method may be adjusted based on the
-characteristics of the available dataset.
+**Implementation note — startup optimisation:**
+Facility locations are projected from WGS84 to UTM 44N **once** before the road
+loop, reducing pyproj calls from O(roads × facilities) to O(facilities). This
+reduced the spatial-feature-build time from ~73 s to ~43 s.
 
 ---
 
-## 5. Initial Risk Score
+## 4. Feature Normalisation
 
-The initial road risk score will be calculated using a weighted
-combination of normalized safety-related features.
+All features are normalised to [0, 1] using min-max scaling:
 
-Conceptually:
+```
+Normalised(x) = (x - min) / (max - min)
+```
 
+If all values in a feature are identical (e.g. all accident counts are 0),
+the normalised value is 0.0 for every road — no fabricated variation is
+introduced.
+
+---
+
+## 5. Implemented Risk Score Formula
+
+`safety_engine/scoring/__init__.py` implements `score_roads()`:
+
+```
 Risk Score =
-    w1 × Accident Risk
-  + w2 × Severity Risk
-  + w3 × Infrastructure Risk
-  + w4 × Community Report Risk
+    0.40 × normalised(accident_count)
+  + 0.25 × normalised(severity_score)
+  + 0.20 × normalised(facility_proximity)   ← distance: farther = more risk
+  + 0.15 × normalised(community_report_count)
+```
 
-where:
+Risk Score is clamped to [0, 1].
 
-- w1, w2, w3, w4 are feature weights
-- the weights will be documented
-- the weights may be adjusted during validation
+Weights are **project assumptions for the baseline prototype** and are
+not scientifically validated. They are configurable via `.env`:
 
-The exact formula will be finalized after examining the available
-data.
+```
+WEIGHT_ACCIDENT=0.40
+WEIGHT_SEVERITY=0.25
+WEIGHT_INFRASTRUCTURE=0.20
+WEIGHT_COMMUNITY=0.15
+```
+
+The validator in `sheroute/config.py` enforces that all four weights sum to 1.0.
+
+**Current real-data behaviour:**
+With no accident data (DS-03) and no community reports loaded at startup:
+- `accident` and `severity` factors are 0.0 for all roads
+- `community` factor is 0.0 for all roads
+- Risk is driven entirely by `facility_proximity` (weight 0.20)
+- Observed risk range on real Kurnool data: **0.00 – 0.20**
+
+This is correct and expected. The model will incorporate accident and community
+data automatically when those datasets are loaded.
 
 ---
 
 ## 6. Safety Score
 
-For user-facing interpretation, a safety score may be derived from
-the estimated risk.
+```
+Safety Score = 1 − Risk Score
+```
 
-Conceptually:
-
-Safety Score = 1 - Risk Score
-
-after appropriate normalization to the selected score range.
-
-The system will clearly communicate that the score represents an
-estimated relative safety level based on available data.
+This relationship is guaranteed by implementation and verified by tests.
+`safety_score` and `risk_score` are both returned on every route response
+and safety/roads endpoint.
 
 ---
 
-## 7. Explainability
+## 7. Route Explanation
 
-For every recommended route, the system should be able to identify
-important factors influencing its score.
+Every route response includes an `explanation` field. Example:
 
-Example explanation:
+```
+"Fastest route uses 47 segments. Highest estimated segment risk is on
+Park Road (0.01); lowest is Park Road (0.00). These results are estimated
+relative indicators from available data. They do not guarantee personal
+safety and must not be treated as an official emergency service."
+```
 
-"Route selected because it has lower estimated accident risk and
-better proximity to emergency facilities."
-
-The explanation will be based on the actual features used by the
-scoring system.
-
----
-
-## 8. Machine Learning Extension
-
-Machine learning will not be assumed to be automatically superior
-to the baseline scoring method.
-
-If sufficient labeled historical data becomes available, suitable
-machine-learning models may be evaluated.
-
-Possible models include:
-
-- Logistic Regression
-- Random Forest
-- Gradient Boosting
-
-The ML model may estimate the probability or relative likelihood
-of a safety-related risk condition.
-
-The ML approach will be compared against the explainable baseline
-using appropriate evaluation metrics.
+The dominant factor driving each road's risk score is identified by finding
+`max(factors, key=factors.get)` and named in the per-road explanation.
 
 ---
 
-## 9. Routing Objectives
+## 8. Routing Objectives
 
-SheRoute will provide three routing modes.
+Implemented in `routing/engine.py`. All three modes use NetworkX
+`nx.shortest_path(graph, source, target, weight=weight_fn)`.
 
-### 9.1 Fastest Route
+Road-network graph: **10,931 nodes · 29,379 directed edges** (real Kurnool data).
+OSM ways are split at intersection nodes to ensure graph connectivity
+(97.6% of nodes in the largest strongly connected component).
 
-The routing engine minimizes estimated travel time.
+### 8.1 Fastest Route (`routing/fastest.py`)
 
-Objective:
+Weight function: `edge["travel_time"]` (seconds)
 
-Minimize Travel Time
+```
+travel_time_s = length_m / (speed_kmh / 3.6)
+```
 
----
+Speed defaults by road type when OSM `maxspeed` tag is absent
+(see `DEFAULT_SPEED_KMH_BY_TYPE` in `sheroute/config.py`).
 
-### 9.2 Safest Route
+### 8.2 Safest Route (`routing/safest.py`)
 
-The routing engine prioritizes routes with lower estimated risk.
+Weight function: `edge["risk"] × edge["length_m"]`
 
-Objective:
+This is an exposure-style cost: a long road with low risk may cost less
+than a short road with high risk.
 
-Minimize Safety Risk
+### 8.3 Balanced Route (`routing/balanced.py`)
 
----
+Weight function:
 
-### 9.3 Balanced Route
+```
+cost = α × (travel_time / max_travel_time_in_graph) + β × risk_score
+```
 
-The routing engine considers both travel time and estimated risk.
-
-Conceptually:
-
-Route Cost =
-    α × Normalized Travel Time
-  + β × Normalized Risk
-
-where:
-
-- α represents the importance of travel time
-- β represents the importance of safety risk
-- α + β = 1
-
-The values of α and β will be selected and documented during
-implementation and validation.
+Defaults: `α = 0.50`, `β = 0.50` (configurable via `.env`).
+`α + β = 1.0` is enforced by the settings validator.
 
 ---
 
-## 10. Route Comparison
+## 9. Route-Level Risk Aggregation
 
-For a given source and destination, the system will compare
-available route alternatives.
+When a route uses multiple segments, the reported `risk_score` is the
+**length-weighted mean** of individual segment risk scores:
 
-The interface may display:
+```
+route_risk = Σ(segment_risk × segment_length_m) / Σ(segment_length_m)
+```
 
-| Route | Travel Time | Risk Level | Mode |
-|---|---:|---:|---|
-| Route A | Lower | Higher | Fastest |
-| Route B | Higher | Lower | Safest |
-| Route C | Moderate | Moderate | Balanced |
+This means longer high-risk segments contribute more than short high-risk
+segments to the overall route risk.
 
-The actual values will be generated from the implemented routing
-and safety models.
+`safety_score = 1 − route_risk` is guaranteed by implementation.
 
 ---
 
-## 11. Road-Level Risk Propagation
+## 10. Nearest-Node Mapping
 
-Each road segment will have an associated risk value.
+When a user provides coordinates, the routing engine finds the nearest graph
+node using a `scipy.spatial.KDTree` built over all node coordinates.
+Query complexity: O(log N) per lookup. This replaced a previous O(N) linear
+scan that would have been too slow for 10,931 nodes.
 
-When evaluating a route, the routing engine will aggregate the
-risk values of the road segments forming that route.
+---
 
-The aggregation method will be defined during implementation and
-validated using the available data.
+## 11. Route Comparison
+
+For the two real Kurnool test points (bus stand area → railway station area):
+
+| Route | Segments | Length | Time | Risk |
+|---|---|---|---|---|
+| Fastest | 47 | 2,708 m | 268 s | 0.0025 |
+| Safest | 60 | 3,578 m | 441 s | 0.0012 |
+| Balanced | 47 | 2,708 m | 268 s | 0.0025 |
+
+The safest route takes a longer path but achieves genuinely lower estimated risk.
+The balanced route matches fastest here because α/β are equal and the risk
+variance between routes is small.
+
+These are actual values from the deployed system — not invented. The low risk
+values (0.00–0.20 range) reflect the absence of accident data (DS-03).
 
 ---
 
@@ -212,28 +217,23 @@ validated using the available data.
 
 SheRoute does not guarantee that a route is completely safe.
 
-The system provides decision support based on available,
-processed, and validated data.
-
-A low risk score does not imply zero risk.
+The system provides decision support based on available, processed, and
+validated data. A low risk score does not imply zero risk.
 
 ---
 
 ## 13. Design Philosophy
 
-The safety engine follows the principle:
-
-Transparent Baseline
+```
+Transparent Baseline (baseline_v1)
         ↓
-Data Validation
+Real Data Validation (OSM roads + facilities)
         ↓
-Feature Engineering
+Feature Engineering (facility proximity only, pending accident data)
         ↓
-Risk Scoring
+Risk Scoring (weighted sum, configurable weights)
         ↓
-ML Evaluation (if data supports it)
+Route Optimisation (NetworkX Dijkstra, 3 weight functions)
         ↓
-Route Optimization
-
-Machine learning is therefore treated as an enhancement to the
-system rather than something added without sufficient data.
+ML Evaluation (deferred — requires labeled data + evaluation procedure)
+```

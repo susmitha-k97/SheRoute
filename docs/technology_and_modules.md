@@ -2,302 +2,200 @@
 
 ## 1. Technology Stack
 
-### Programming Languages
+| Layer | Technology | Version / Notes |
+|---|---|---|
+| Backend language | Python | 3.12 |
+| Backend framework | FastAPI | 0.141+ |
+| ASGI server | uvicorn | 0.54+ |
+| Data processing | Pandas | 3.0+ |
+| Geospatial (in-memory) | Shapely + GeoPandas | 2.1 / 1.2 |
+| CRS projection | pyproj | 3.8+ |
+| Spatial index | scipy KDTree | 1.18+ |
+| Routing algorithm | NetworkX DiGraph + Dijkstra | 3.7 |
+| Database | PostgreSQL + PostGIS | 16 / 3.4 (Docker) |
+| Database access | psycopg (v3) | raw SQL, no ORM |
+| Frontend framework | React | 18 |
+| Build tool | Vite | 5 |
+| Map library | Leaflet + react-leaflet | 1.9 / 4.2 |
+| Testing | pytest | 9.1 |
+| Version control | Git | 2.52 |
 
-- Python
-- JavaScript
-- SQL
-
-### Frontend
-
-- React.js
-- Interactive map visualization
-
-### Backend
-
-- FastAPI
-- REST APIs
-
-### Database
-
-- PostgreSQL
-- PostGIS
-
-### Data Processing
-
-- Python
-- Pandas
-- GeoPandas
-
-### Geospatial Processing
-
-- GeoPandas
-- Shapely
-- PostGIS
-
-### Routing
-
-- Graph-based routing algorithms
-- Road-network graph representation
-
-### Machine Learning
-
-Python-based machine-learning libraries may be used if sufficient
-labeled data supports ML-based safety-risk estimation.
-
-### Development Tools
-
-- Visual Studio Code
-- Git
-- GitHub
+**Technology decisions:**
+- SQLAlchemy/GeoAlchemy2 were removed — raw psycopg is simpler and sufficient.
+- scipy KDTree replaced an O(N) linear scan for nearest-node lookup.
+- No ML framework — deferred until labeled data and evaluation procedure exist.
 
 ---
 
 ## 2. Module Design
 
-SheRoute consists of the following major modules.
+### Module 1: Data Collection (`etl/extract/`)
 
-### Module 1: Data Collection
+Implemented. Collects road network and facility data from OpenStreetMap
+via the Overpass API. Also supports GeoJSON, CSV, and Shapefile/GeoPackage
+inputs for future datasets.
 
-Responsibilities:
+Key files:
+- `etl/extract/__init__.py` — GeoJSON, CSV, vector extractors
+- `etl/extract/osm.py` — Overpass API extractor with User-Agent, `data=` form body, and intersection-splitting
 
-- Collect road-network data
-- Collect accident-related data
-- Collect emergency facility data
-- Collect other available safety-related datasets
-- Maintain source information
+Input: Overpass API response or local files
+Output: List of dicts with Shapely geometries
 
-Input:
+### Module 2: ETL and Geospatial Processing (`etl/transform/`, `etl/load/`)
 
-Raw external datasets
+Implemented. Validates, standardises, and loads datasets.
 
-Output:
+Key files:
+- `etl/transform/__init__.py` — standardize_roads/accidents/facilities/reports
+- `etl/load/postgis.py` — upsert loaders for all 6 PostGIS tables
+- `etl/run_etl.py` — CLI with `--dry-run`, `--osm-roads`, `--osm-facilities`, synthetic guard
 
-Raw project datasets
+Input: Raw extracted records
+Output: Validated internal dicts (for in-memory store) or PostGIS rows
 
----
+### Module 3: Geospatial Database (`database/`)
 
-### Module 2: ETL and Geospatial Processing
+Schema implemented in `database/schema.sql`. In-memory operation available
+via `backend/services/store.py` without requiring a running database.
 
-Responsibilities:
+6 tables: `roads`, `accidents`, `facilities`, `community_reports`,
+`safety_features`, `road_scores` — all with GiST spatial indices.
 
-- Extract data
-- Clean data
-- Standardize attributes
-- Validate records
-- Handle missing values
-- Remove duplicates
-- Standardize geographic coordinates
-- Perform spatial operations
-- Load processed data into the database
+### Module 4: Safety Intelligence (`safety_engine/`)
 
-Input:
+Fully implemented (`baseline_v1`).
 
-Raw datasets
+Key files:
+- `safety_engine/features/__init__.py` — `build_safety_features()`, `match_points_to_roads()`, `min_facility_distance_m()`
+- `safety_engine/scoring/__init__.py` — `score_roads()` with min-max normalisation and weighted sum
 
-Output:
+Current feature availability:
+- `accident_count`, `severity_score` — 0 (DS-03 not acquired)
+- `facility_proximity` — active (155 OSM facilities)
+- `lighting_indicator` — NULL (no dataset)
+- `community_report_count` — active (accumulates at runtime)
 
-Validated geospatial datasets
+### Module 5: Routing Engine (`routing/`)
 
----
+Fully implemented. Uses NetworkX Dijkstra on a directed graph built from
+the road network.
 
-### Module 3: Geospatial Database
+Key files:
+- `routing/graph.py` — `build_graph()`, `nearest_node()` (KDTree)
+- `routing/engine.py` — `shortest_path_route()`, weight functions, aggregation
+- `routing/fastest.py`, `safest.py`, `balanced.py` — one-line delegates
 
-Responsibilities:
+Graph stats (real Kurnool data): 10,931 nodes · 29,379 directed edges
 
-- Store road-network data
-- Store accident records
-- Store facility locations
-- Store community reports
-- Store derived safety features
-- Store road-level safety scores
-- Perform spatial queries
+### Module 6: Backend API (`backend/`)
 
-Technology:
+Fully implemented. 9 endpoints covering routes, safety scores, facilities,
+reports, emergency information, and analytics.
 
-PostgreSQL + PostGIS
+Key files:
+- `backend/main.py` — FastAPI app with lifespan; `store.load_real()` on startup
+- `backend/services/store.py` — `DataStore` with `load_real()`, `load_synthetic()`, `add_report()`
+- `backend/api/` — one file per endpoint group
 
----
+### Module 7: Frontend / Map Interface (`frontend/`)
 
-### Module 4: Safety Intelligence
+Fully implemented. React 18 + Vite 5 + Leaflet.
 
-Responsibilities:
+Key file: `frontend/src/App.jsx` — single-component app with:
+- Map-click origin/destination setting
+- Route comparison (3 modes, coloured polylines)
+- Risk colour overlay (green → red per segment)
+- Facility markers (colour by type)
+- Reports form with map-click placement
+- Emergency tab with numbers and facilities
+- Analytics tab with risk histogram
 
-- Generate road-level safety features
-- Normalize safety indicators
-- Calculate relative risk scores
-- Generate safety scores
-- Maintain scoring/model versions
-- Provide explanations for risk scores
-
-Input:
-
-Processed safety features
-
-Output:
-
-Road-level risk/safety information
-
----
-
-### Module 5: Routing Engine
-
-Responsibilities:
-
-- Build/use a road-network graph
-- Calculate fastest routes
-- Calculate safety-prioritized routes
-- Calculate balanced routes
-- Combine travel-time and safety costs
-- Compare route alternatives
-
-Input:
-
-Road network + travel information + safety scores
-
-Output:
-
-Route alternatives
-
----
-
-### Module 6: Backend API
-
-Responsibilities:
-
-- Receive user requests
-- Communicate with database
-- Invoke routing services
-- Invoke safety services
-- Return route results
-- Handle community reports
-- Provide emergency information
-- Provide analytics data
-
-Technology:
-
-FastAPI + REST API
-
----
-
-### Module 7: Frontend / Map Interface
-
-Responsibilities:
-
-- Accept source and destination
-- Display interactive map
-- Display route alternatives
-- Show route information
-- Display safety explanations
-- Provide community reporting interface
-- Display emergency information
-
-Technology:
-
-React.js
-
----
+Build output: `frontend/dist/` (~310 KB JS, 9 s build time)
 
 ### Module 8: User Safety Services
 
-Responsibilities:
+Implemented across `backend/api/reports.py` and `backend/api/emergency.py`.
 
-- Accept safety-related community reports
-- Store report locations
-- Display emergency facilities
-- Provide emergency assistance information
+Community reports: stored in memory (or PostGIS when configured). Report
+POST does not trigger a graph rebuild — scores update on next server restart.
 
----
+Emergency info: static public numbers (112/100/101/108) + loaded facilities.
+Explicit disclaimer: does not dispatch services.
 
 ### Module 9: City Safety Analytics
 
-Responsibilities:
+Implemented in `backend/api/analytics.py`.
 
-- Analyze safety-related records
-- Identify accident-prone areas
-- Visualize spatial safety patterns
-- Display community-report patterns
-- Provide analytical information to authorized users
+Returns road count, accident count (currently 0), facility count, top-10
+hotspots by risk score, and a 4-bucket risk histogram. All values are from
+loaded processed records — no fabricated statistics.
 
 ---
 
 ## 3. Module Interaction
 
-The overall interaction is:
+```
+Data Collection (etl/extract/)
+        ↓
+ETL & Geospatial Processing (etl/transform/ + etl/load/)
+        ↓
+Geospatial Database (database/) ←→ In-Memory Store (backend/services/store.py)
+        ↓
+Safety Intelligence (safety_engine/)
+        ↓
+Routing Engine (routing/)
+        ↓
+Backend API (backend/)
+        ↓
+Frontend / Map Interface (frontend/)
+```
 
-Data Collection
-        ↓
-ETL & Geospatial Processing
-        ↓
-Geospatial Database
-        ↓
-Safety Intelligence
-        ↓
-Routing Engine
-        ↓
-Backend API
-        ↓
-Frontend / Map Interface
-
-User Safety Services and City Safety Analytics interact with the
-Backend API and Geospatial Database.
+User Safety Services and City Safety Analytics interact with the Backend API
+and the in-memory/database store.
 
 ---
 
-## 4. Core MVP Flow
+## 4. Core MVP Flow (implemented)
 
-The first working version will prioritize the following flow:
-
-User enters source and destination
+```
+User enters source and destination (React frontend)
         ↓
-Backend receives request
+POST /api/routes/all (FastAPI)
         ↓
-Road network is queried
+nearest_node() snaps coordinates to graph (KDTree)
         ↓
-Safety features are obtained
+nx.shortest_path() with fastest/safest/balanced weight functions
         ↓
-Road-level risk scores are applied
+Length-weighted risk aggregation across segments
         ↓
-Routing engine generates route alternatives
+Response with mode, geometry, travel_time_s, risk_score, explanation, disclaimer
         ↓
-Fastest / Safest / Balanced routes returned
-        ↓
-Frontend displays routes and explanations
+React renders route polylines on Leaflet map
+```
 
 ---
 
 ## 5. Technology Selection Rationale
 
-### Python
+**Python** — Uniform language for data processing, geospatial operations, routing,
+and backend. All major libraries (GeoPandas, NetworkX, Shapely, FastAPI) are mature.
 
-Python is selected for data processing, geospatial analysis,
-machine learning, and backend development.
+**FastAPI** — Async-capable REST framework with automatic OpenAPI docs,
+Pydantic validation, and a lightweight footprint.
 
-### React.js
+**NetworkX** — Provides Dijkstra shortest-path with pluggable weight functions,
+allowing the same graph to serve all three routing modes without duplication.
 
-React.js is selected for building a modular interactive frontend.
+**scipy KDTree** — O(log N) nearest-node lookup. At 10,931 nodes the previous
+O(N) scan was acceptable but KDTree provides correctness guarantees at scale.
 
-### FastAPI
+**React + Vite** — React 18 for component-based UI; Vite 5 for fast dev server
+and optimised production build. react-leaflet provides a declarative wrapper
+around Leaflet's imperative map API.
 
-FastAPI is selected for implementing lightweight REST APIs and
-connecting the frontend with backend services.
+**PostgreSQL + PostGIS** — Industry-standard spatial database with GiST indices
+for spatial queries. Accessed via raw psycopg to minimise dependencies.
 
-### PostgreSQL + PostGIS
-
-PostgreSQL provides relational database capabilities while PostGIS
-provides spatial data storage and spatial querying.
-
-### Git and GitHub
-
-Git will be used for version control and GitHub will be used for
-repository management and project collaboration.
-
----
-
-## 6. Design Principle
-
-The project will use modular components so that each major component
-can be developed, tested, and maintained independently.
-
-The initial implementation will prioritize the core safety-aware
-routing workflow before adding advanced features.
+**No ML framework** — The baseline_v1 scoring model is a transparent weighted sum.
+No ML framework is needed until labeled data and an evaluation procedure exist.

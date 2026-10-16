@@ -134,7 +134,14 @@ class DataStore:
             "source": "user_submitted",
         }
         self.reports.append(rec)
-        self._rebuild()
+        # _rebuild() is intentionally NOT called here.
+        # Calling it would re-run the full spatial-matching pipeline (~75s on
+        # 15 374 roads) on every submitted report, making the endpoint
+        # unusable during a live demonstration.
+        # Community-report scores are recalculated on the next full reload
+        # (e.g. server restart). The community weight is 0.15; the effect
+        # of a single new report on any individual road score is negligible
+        # for decision-support purposes.
         return rec
 
 

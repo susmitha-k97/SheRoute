@@ -180,3 +180,32 @@ classified, and scoped for implementation.
 The finalized requirements will serve as the baseline for the
 System Design phase of the Waterfall Software Development Life Cycle.
 
+
+---
+
+## Implementation Status
+
+The following table records the implementation status of each functional
+requirement as of the current project milestone.
+
+| Requirement | Description | Status |
+|---|---|---|
+| FR-01 | Location input (source + destination) | ✅ Implemented |
+| FR-02 | Road network integration | ✅ Implemented — 15,374 real Kurnool OSM segments |
+| FR-03 | Safety data integration | ⚠️ Partial — facilities acquired; accident data not yet available (DS-03) |
+| FR-04 | ETL pipeline | ✅ Implemented — extract, transform, validate, load all operational |
+| FR-05 | Road-level safety features | ✅ Implemented — facility proximity active; accident/lighting pending data |
+| FR-06 | Safety score generation | ✅ Implemented — baseline_v1 explainable weighted sum |
+| FR-07 | Route recommendation (3 modes) | ✅ Implemented — fastest, safest, balanced |
+| FR-08 | Route explanation | ✅ Implemented — dominant factor and segment details in every response |
+| FR-09 | Community reporting | ✅ Implemented — POST/GET /api/reports |
+| FR-10 | Emergency assistance | ✅ Implemented — GET /api/emergency (numbers + 155 facility locations) |
+| FR-11 | City safety analytics | ✅ Implemented — hotspots, risk histogram via GET /api/analytics/summary |
+
+All non-functional requirements (NFR-01 through NFR-07) are addressed in the
+current implementation. Known gaps:
+
+- **NFR-04 (Security):** No authentication in the current prototype. Suitable
+  for academic demonstration; production use would require auth middleware.
+- **NFR-01 (Performance):** Backend startup is ~43 s due to spatial feature
+  computation. Route requests complete in under 1 s after startup.
