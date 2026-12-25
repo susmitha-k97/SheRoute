@@ -29,6 +29,9 @@ data/processed/**
 !data/processed/.gitkeep
 data/raw/**/*.zip
 
+# User-submitted community reports — location data, not committed
+data/raw/community_reports/reports.json
+
 .DS_Store
 Thumbs.db
 *.log
